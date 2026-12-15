@@ -72,7 +72,7 @@ export default function Header() {
           <IconBadge href="/my-requests" label="My booking requests" count={3}>
             <ClipboardList size={16} />
           </IconBadge>
-          <Link href="/join" className="hidden min-h-11 items-center rounded-full bg-primary-50 px-5 text-[15px] font-semibold text-primary-700 hover:bg-primary-100 lg:flex">
+          <Link href="/join" className="hidden min-h-11 items-center rounded-full bg-primary-700 px-5 text-[15px] font-semibold text-white hover:bg-primary-800 lg:flex">
             Join as an agency
           </Link>
           <button aria-label="Open menu" onClick={() => setOpen(true)} className="grid size-10 place-items-center rounded-full border border-n-200 lg:hidden">
