@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:pages": "next build && node scripts/flatten-segments.mjs out && node -e \"require('fs').writeFileSync('out/.nojekyll','')\""
   },
   "dependencies": {
     "lucide-react": "^1.91.0",

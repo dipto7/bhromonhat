@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Heart, ClipboardList, Phone, Menu, X, ChevronRight } from "lucide-react";
+import { Heart, ClipboardList, Phone, Menu, X, House, List, Map as MapIcon, Building2, Columns2, FileText, MessageSquare, Palette } from "lucide-react";
 import { useStore } from "./Store";
 
 const nav = [
@@ -72,7 +72,7 @@ export default function Header() {
           <IconBadge href="/my-requests" label="My booking requests" count={3}>
             <ClipboardList size={16} />
           </IconBadge>
-          <Link href="/join" className="hidden min-h-11 items-center rounded-full bg-primary-50 px-5 text-[15px] font-semibold text-primary-700 hover:bg-primary-100 md:flex">
+          <Link href="/join" className="hidden min-h-11 items-center rounded-full bg-primary-50 px-5 text-[15px] font-semibold text-primary-700 hover:bg-primary-100 lg:flex">
             Join as an agency
           </Link>
           <button aria-label="Open menu" onClick={() => setOpen(true)} className="grid size-10 place-items-center rounded-full border border-n-200 lg:hidden">
@@ -83,30 +83,28 @@ export default function Header() {
 
       {/* 21 Menu open — Mobile */}
       {open && (
-        <div
-          className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden"
-          onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setOpen(false); }}
-        >
-          <div className="container-x flex h-[72px] items-center justify-between border-b border-n-200">
-            <Logo />
-            <button aria-label="Close menu" onClick={() => setOpen(false)} className="grid size-10 place-items-center rounded-full border border-n-200">
-              <X size={18} />
-            </button>
-          </div>
-          <nav className="container-x flex-1 overflow-y-auto py-4">
-            {[...nav, { href: "/saved", label: "Saved packages" }, { href: "/my-requests", label: "My requests" }, { href: "/compare", label: "Compare" }, { href: "/faq", label: "Booking FAQ" }, { href: "/about", label: "About us" }].map((n) => (
-              <Link key={n.href} href={n.href} className={`flex items-center justify-between border-b border-n-200 py-4 text-[17px] font-semibold ${active(n.href) ? "text-primary-700" : ""}`}>
-                {n.label} <ChevronRight size={18} className="text-n-500" />
-              </Link>
-            ))}
-          </nav>
-          <div className="container-x flex flex-col gap-3 border-t border-n-200 py-4">
-            <Link href="/join" className="flex min-h-12 items-center justify-center rounded-full bg-primary-700 font-semibold text-white">
-              Join as an agency
-            </Link>
-            <a href="tel:09678112233" className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-n-300 font-semibold">
-              <Phone size={16} /> 09678-112233
-            </a>
+        <div className="fixed inset-0 z-50 bg-[#0f1b2d8c] lg:hidden" onClick={(e) => { if (e.target === e.currentTarget || (e.target as HTMLElement).closest("a")) setOpen(false); }}>
+          <div role="dialog" aria-modal="true" aria-label="Menu" className="ml-auto flex h-full w-[340px] max-w-[87%] flex-col overflow-y-auto bg-white px-5 shadow-[-24px_0_60px_-16px_#0f1b2d47]">
+            <div className="flex h-[80px] shrink-0 items-center justify-between">
+              <Logo />
+              <button aria-label="Close menu" onClick={() => setOpen(false)} className="grid size-10 place-items-center rounded-full border border-n-200">
+                <X size={18} />
+              </button>
+            </div>
+            <nav className="grid gap-1">
+              {([["/", "Home", House], ["/packages", "All packages", List], ["/destinations", "Destinations", MapIcon], ["/agencies", "Agencies", Building2], ["/compare", "Compare", Columns2], ["/saved", "Saved", Heart], ["/my-requests", "My requests", FileText], ["/contact", "Contact", MessageSquare], ["/about", "Design system", Palette]] as const).map(([href, label, I]) => {
+                const on = href === "/" ? path === "/" : active(href);
+                return (
+                  <Link key={label} href={href} aria-current={on ? "page" : undefined} className={`flex min-h-[54px] items-center gap-4 rounded-xl px-3 text-[17px] font-medium ${on ? "bg-primary-50 text-primary-700" : "text-n-900 hover:bg-n-100"}`}>
+                    <I size={18} strokeWidth={1.75} /> {label}
+                  </Link>
+                );
+              })}
+            </nav>
+            <div className="grid gap-3 py-5">
+              <Link href="/join" className="flex min-h-11 items-center justify-center rounded-full bg-primary-700 text-[15px] font-semibold text-white">Join as an agency</Link>
+              <a href="tel:09678112233" className="flex min-h-11 items-center justify-center gap-2 text-[15px] font-semibold text-primary-700"><Phone size={16} /> Call 09678-112233</a>
+            </div>
           </div>
         </div>
       )}

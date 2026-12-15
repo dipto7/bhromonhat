@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { MapPin, Navigation, Calendar, Wallet, ArrowRight } from "lucide-react";
+import { MapPin, Map as MapIcon, Calendar, Wallet, Search } from "lucide-react";
 import { destinations } from "@/lib/data";
 
 export default function HeroSearch() {
@@ -19,7 +19,7 @@ export default function HeroSearch() {
           <select className={sel} defaultValue="Dhaka">{["Dhaka", "Chattogram", "Sylhet", "Khulna", "Rajshahi"].map((c) => <option key={c}>{c}</option>)}</select></span>
       </label>
       <label className={`${field} lg:border-l lg:border-n-200 lg:rounded-none`}>
-        <span className={ic}><Navigation size={16} /></span>
+        <span className={ic}><MapIcon size={16} /></span>
         <span className="flex-1"><span className="block text-[12px] text-n-500">Where to</span>
           <select className={sel}><option>Any destination</option>{destinations.map((d) => <option key={d.slug}>{d.name}</option>)}</select></span>
       </label>
@@ -34,7 +34,7 @@ export default function HeroSearch() {
           <select className={sel}><option>Any budget</option><option>Under ৳8,000</option><option>৳8,000 – ৳12,000</option><option>৳12,000 – ৳20,000</option><option>৳20,000+</option></select></span>
       </label>
       <button className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-primary-700 px-5 text-[15px] font-semibold text-white hover:bg-primary-800 md:col-span-2 lg:col-span-1">
-        Find packages <ArrowRight size={16} />
+        Find packages <Search size={16} />
       </button>
     </form>
   );

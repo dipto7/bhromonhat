@@ -1,98 +1,148 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MapPin, CalendarDays, MessageSquare, PhoneCall, Check, Phone, Mail, Building, Clock, ShieldCheck, Flag, Star } from "lucide-react";
-import { Btn, Crumbs, PackageCard, Rating, Verified } from "@/components/ui";
-import { agencies, packages } from "@/lib/data";
+import { MapPin, Clock, MessageSquare, Phone, Check, Mail, ShieldCheck, Flag, Star, Package, BadgeCheck } from "lucide-react";
+import { agencies, destinations, packages } from "@/lib/data";
+import AgencyPackages from "./AgencyPackages";
 
 export function generateStaticParams() {
   return agencies.map((a) => ({ slug: a.slug }));
+}
+
+const bars: [number, number][] = [[5, 243], [4, 50], [3, 12], [2, 5], [1, 2]];
+const quotes = [
+  ["MH", "Mehedi Hasan", "Cox’s Bazar Standard Package", "They booked our ship tickets when everyone else said sold out. The coordinator was with us the whole time."],
+  ["FR", "Farzana Rahman", "Cox’s Bazar Couple Weekend", "Clear about what was included before we paid anything. No surprise charges at the hotel. Booking again."],
+];
+
+function Stars({ size = 14 }: { size?: number }) {
+  return <span className="flex gap-[2px]">{[1, 2, 3, 4, 5].map((i) => <Star key={i} size={size} className="fill-star text-star" />)}</span>;
 }
 
 export default async function Agency({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const a = agencies.find((x) => x.slug === slug);
   if (!a) notFound();
-  const pk = packages.filter((p) => p.agency === slug);
-  const card = "rounded-2xl border border-n-200 bg-white p-5 md:p-6";
+  const order = destinations.map((d) => d.slug);
+  const pk = packages.filter((p) => p.agency === slug).sort((x, y) => order.indexOf(x.dest) - order.indexOf(y.dest));
+  const sec = "border-b border-n-200 py-8";
+  const h2 = "text-[22px] font-semibold leading-[28.6px] tracking-[-0.22px]";
+  const total = bars.reduce((s, [, c]) => s + c, 0);
 
   return (
     <>
-      <section className="relative h-[200px] md:h-[260px]">
-        <Image src={a.img} alt="" fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-[#08142d66]" />
-      </section>
-      <div className="container-x">
-        <div className="relative -mt-14 flex flex-col gap-4 rounded-2xl border border-n-200 bg-white p-5 shadow-sm md:flex-row md:items-end md:justify-between md:p-6">
-          <div>
-            <Crumbs items={[["Agencies", "/agencies"], [a.name]]} />
-            <h1 className="mt-2 flex items-center gap-2 text-[28px] font-semibold md:text-[34px]">{a.name} <Verified /></h1>
-            <span className="text-[12px] font-semibold text-primary-700">Verified agency</span>
-            <p className="mt-1 text-[15px] text-n-600">{a.tagline} — small groups, clear prices, no hidden costs.</p>
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-n-600">
-              <Rating r={a.rating} n={`${a.reviews} reviews`} /> · <span>{a.packages} packages</span> · <span className="inline-flex items-center gap-1"><CalendarDays size={13} />Since 2014</span> · <span className="inline-flex items-center gap-1"><MapPin size={13} />Kolatoli, Cox&apos;s Bazar</span>
+      <div className="container-x pt-4">
+        <div className="relative h-[180px] overflow-hidden rounded-3xl md:h-[300px]">
+          <Image src={a.img} alt="" fill priority sizes="(min-width:1280px) 1176px, 100vw" className="object-cover" />
+        </div>
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-3 md:flex-row md:gap-5">
+            <div className="relative -mt-14 ml-4 size-[96px] shrink-0 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_8px_24px_-12px_#0f1b2d40] md:-mt-[56px] md:ml-6 md:size-[120px]">
+              <Image src={a.logo} alt={`${a.name} logo`} fill sizes="120px" className="rounded-xl object-cover" />
+            </div>
+            <div className="relative md:pt-5">
+              <h1 className="flex flex-wrap items-center gap-3 text-[28px] font-semibold leading-[1.15] tracking-[-0.72px] md:text-[36px]">
+                {a.name}
+                <span className="inline-flex h-6 items-center gap-1 rounded-full bg-primary-50 px-[10px] text-[12px] font-semibold tracking-normal text-primary-700"><BadgeCheck size={14} className="fill-primary-700 text-white" /> Verified agency</span>
+              </h1>
+              <p className="pt-2 text-[15px] leading-6 text-n-600">{a.tagline} — small groups, honest pricing.</p>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2 text-[13.5px] text-n-600">
+                <span className="inline-flex items-center gap-1"><Star size={14} className="fill-star text-star" /><b className="font-semibold text-n-900">{a.rating}</b> ({a.reviews} reviews)</span>
+                <span className="text-n-300">·</span>
+                <span className="inline-flex items-center gap-1"><Package size={14} />{a.packages} packages</span>
+                <span className="text-n-300">·</span>
+                <span className="inline-flex items-center gap-1"><Clock size={14} />Since 2014</span>
+                <span className="text-n-300">·</span>
+                <span className="inline-flex items-center gap-1"><MapPin size={14} />Kolatoli, Cox&apos;s Bazar</span>
+                <span className="text-[12px] text-n-500">Sample data</span>
+              </div>
             </div>
           </div>
-          <div className="flex gap-2">
-            <Btn href="/contact" variant="outline"><MessageSquare size={16} /> Send message</Btn>
-            <Btn href="tel:01711234567"><PhoneCall size={16} /> Call now</Btn>
+          <div className="flex shrink-0 gap-2 md:pr-6">
+            <Link href="/contact" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary-50 px-5 text-[15px] font-semibold text-primary-700 hover:bg-primary-100 md:flex-none">Send message <MessageSquare size={16} /></Link>
+            <a href="tel:01711234567" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary-700 px-5 text-[15px] font-semibold text-white hover:bg-primary-800">Call now <Phone size={16} /></a>
           </div>
         </div>
       </div>
 
-      <div className="container-x grid gap-8 py-8 lg:grid-cols-[1fr_340px]">
-        <div className="min-w-0 space-y-6">
-          <section className={card}>
-            <h2 className="text-[22px] font-semibold">About {a.name}</h2>
-            <p className="mt-2 text-[15px] leading-[25px] text-n-600">We started with one microbus and a Cox’s Bazar weekend trip. Today we run small-group tours to the sea, the hills and the islands — with the same rule: tell travellers exactly what’s included before they pay anything.</p>
-            <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="container-x grid gap-10 pb-12 pt-4 md:pb-[88px] lg:grid-cols-[1fr_360px]">
+        <div className="min-w-0">
+          <section className={`${sec} pt-6`}>
+            <h2 className={h2}>About {a.name}</h2>
+            <p className="pt-3 text-[16px] leading-[26.4px] text-n-600">We started with one microbus and a Cox’s Bazar weekend trip for university friends. Ten years later we run small-group tours to the sea, the hills of Bandarban and Saint Martin, with our own coordinators on every trip. We keep groups under 20 and tell you upfront what’s not included.</p>
+            <div className="grid grid-cols-2 gap-3 pt-5 md:grid-cols-4">
               {[["3,100+", "travellers hosted"], [String(a.packages), "active packages"], ["12 yrs", "in business"], ["TOAB", "licensed member"]].map(([v, k]) => (
-                <div key={k} className="rounded-xl bg-n-100 p-4"><b className="text-[22px]">{v}</b><div className="text-[12px] text-n-500">{k}</div></div>
+                <div key={k} className="rounded-xl bg-n-100 px-4 py-[18px]"><b className="block text-[22px] font-bold leading-7">{v}</b><span className="block pt-2 text-[12.5px] text-n-500">{k}</span></div>
               ))}
             </div>
-            <h3 className="mt-6 text-[16px] font-semibold">Services</h3>
-            <div className="mt-3 flex flex-wrap gap-2">{["Hotel booking", "Bus & air tickets", "Saint Martin ship tickets", "Local guide", "Group & student tours", "Corporate trips", "Travel insurance help"].map((s) => <span key={s} className="inline-flex items-center gap-1 rounded-full border border-n-200 px-3 py-1 text-[13px]"><Check size={13} className="text-ok-600" />{s}</span>)}</div>
           </section>
 
-          <section>
-            <div className="flex items-end justify-between"><h2 className="text-[22px] font-semibold">All packages by {a.name}</h2><span className="text-[13px] text-n-500">{pk.length} packages</span></div>
-            <div className="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{(pk.length ? pk : packages.slice(0, 3)).map((p) => <PackageCard key={p.slug} p={p} />)}</div>
-          </section>
-
-          <section className={card}>
-            <div className="flex items-center justify-between"><h2 className="text-[22px] font-semibold">Traveller reviews</h2><span className="text-[12px] text-n-500">Sample data</span></div>
-            <div className="mt-4 grid gap-6 sm:grid-cols-[160px_1fr]">
-              <div><b className="text-[48px] font-semibold leading-none">{a.rating}</b><div className="mt-1 flex">{[1, 2, 3, 4, 5].map((i) => <Star key={i} size={14} className="fill-star text-star" />)}</div><span className="text-[12px] text-n-500">{a.reviews} reviews</span></div>
-              <div className="space-y-2">{[[5, 78], [4, 16], [3, 4], [2, 1.5], [1, 0.5]].map(([s, c]) => <div key={s} className="flex items-center gap-3 text-[12px]"><span className="w-7">{s} ★</span><span className="h-2 flex-1 rounded-full bg-n-200"><span className="block h-full rounded-full bg-star" style={{ width: `${c}%` }} /></span></div>)}</div>
+          <section className={sec}>
+            <h2 className={h2}>Services</h2>
+            <div className="flex flex-wrap gap-2 pt-4">
+              {["Hotel booking", "Bus & air tickets", "Saint Martin ship tickets", "Local guide", "Group & student tours", "Corporate trips", "Travel insurance help"].map((s) => (
+                <span key={s} className="inline-flex min-h-9 items-center gap-2 rounded-full border border-n-300 px-[14px] text-[14px]"><Check size={14} className="text-n-600" />{s}</span>
+              ))}
             </div>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              {[["MH", "Mehedi Hasan", "Cox’s Bazar Standard Package", "They booked our ship tickets when everyone else said sold out. Called us twice before the trip to check everything."], ["FR", "Farzana Rahman", "Cox’s Bazar Couple Weekend", "Clear about what was included before we paid anything. The room had the sea view they promised."]].map(([i, n, p, q]) => (
-                <figure key={n} className="rounded-xl bg-n-100 p-4">
-                  <blockquote className="text-[14px] leading-[22px]">“{q}”</blockquote>
-                  <figcaption className="mt-3 flex items-center gap-3"><span className="grid size-9 place-items-center rounded-full bg-white text-[12px] font-bold text-primary-700">{i}</span><span><b className="block text-[13px]">{n}</b><span className="text-[12px] text-n-500">{p}</span></span></figcaption>
+          </section>
+
+          <section className={sec}>
+            <div className="flex items-end justify-between gap-4"><h2 className={h2}>All packages by {a.name}</h2><span className="shrink-0 text-[13px] text-n-500">{pk.length} packages</span></div>
+            <AgencyPackages list={pk.length ? pk : packages.slice(0, 3)} />
+          </section>
+
+          <section className="py-8">
+            <div className="flex items-center justify-between"><h2 className={h2}>Traveller reviews</h2><span className="text-[12.5px] text-n-500">Sample data</span></div>
+            <div className="mt-4 grid gap-6 rounded-2xl bg-n-100 p-6 sm:grid-cols-[180px_1fr]">
+              <div>
+                <b className="block text-[52px] font-bold leading-none tracking-[-1px]">{a.rating}</b>
+                <div className="pt-4"><Stars /></div>
+                <span className="block pt-4 text-[12.5px] text-n-500">{a.reviews} reviews</span>
+              </div>
+              <div className="grid content-center gap-3">
+                {bars.map(([s, c]) => (
+                  <div key={s} className="flex items-center gap-3 text-[13px] text-n-600">
+                    <span className="w-6 shrink-0">{s} ★</span>
+                    <span className="h-[6px] flex-1 rounded-full bg-n-200"><span className="block h-full rounded-full bg-star" style={{ width: `${(c / total) * 100}%` }} /></span>
+                    <span className="w-8 shrink-0">{c}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="grid gap-5 pt-4 md:grid-cols-2">
+              {quotes.map(([i, n, p, q]) => (
+                <figure key={n} className="rounded-2xl border border-n-200 bg-white p-6">
+                  <Stars />
+                  <blockquote className="pt-5 text-[15px] leading-6">“{q}”</blockquote>
+                  <figcaption className="flex items-center gap-3 pt-4">
+                    <span className="grid size-10 place-items-center rounded-full bg-primary-50 text-[14px] font-semibold text-primary-700">{i}</span>
+                    <span><b className="block text-[14px] font-semibold">{n}</b><span className="text-[12.5px] text-n-500">{p}</span></span>
+                  </figcaption>
                 </figure>
               ))}
             </div>
           </section>
         </div>
 
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <div className={card}>
-            <h3 className="text-[16px] font-semibold">Contact</h3>
-            <ul className="mt-3 space-y-3 text-[14px]">
-              {[[Phone, "Phone", "01711-234567"], [Mail, "Email", `hello@${a.slug.replace(/-/g, "")}.com`], [Building, "Office", "House 12, Kolatoli Road, Cox's Bazar 4700"], [Clock, "Office hours", "Sat–Thu, 10 AM – 8 PM · Friday closed"]].map(([I, k, v]) => {
-                const Ic = I as React.ElementType;
-                return <li key={k as string} className="flex gap-3"><Ic size={16} className="mt-[2px] shrink-0 text-primary-700" /><span><span className="block text-[12px] text-n-500">{k as string}</span>{v as string}</span></li>;
-              })}
+        <aside className="grid content-start gap-4 lg:sticky lg:top-24 lg:self-start lg:pt-6">
+          <div className="rounded-2xl border border-n-200 bg-white p-[22px]">
+            <h3 className="text-[18px] font-semibold leading-[25.2px]">Contact</h3>
+            <ul className="pt-2">
+              {([[Phone, "Phone", "01711-234567"], [Mail, "Email", `hello@${a.slug.replace(/-/g, "")}.com`], [MapPin, "Office", "House 12, Kolatoli Road, Cox's Bazar 4700"], [Clock, "Office hours", "Sat–Thu, 10 AM – 8 PM · Friday closed"]] as const).map(([I, k, v], idx) => (
+                <li key={k} className={`flex gap-3 py-3 ${idx < 3 ? "border-b border-n-200" : ""}`}>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-primary-50 text-primary-700"><I size={18} /></span>
+                  <span className="min-w-0"><span className="block text-[12px] text-n-500">{k}</span><span className="block break-words text-[15px] leading-[23px]">{v}</span></span>
+                </li>
+              ))}
             </ul>
-            <Btn href="tel:01711234567" className="mt-4 w-full"><PhoneCall size={16} /> Call now</Btn>
+            <a href="tel:01711234567" className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary-700 text-[15px] font-semibold text-white hover:bg-primary-800">Call now <Phone size={16} /></a>
           </div>
-          <div className={card}>
-            <h3 className="text-[16px] font-semibold">Destinations served</h3>
-            <div className="mt-3 flex flex-wrap gap-2">{a.destinations.map((d) => <span key={d} className="rounded-full bg-primary-50 px-3 py-1 text-[13px] font-medium text-primary-900">{d}</span>)}</div>
+          <div className="rounded-2xl border border-n-200 bg-white p-[22px]">
+            <h3 className="text-[18px] font-semibold leading-[25.2px]">Destinations served</h3>
+            <div className="flex flex-wrap gap-2 pt-4">{a.destinations.map((d) => <span key={d} className="inline-flex min-h-9 items-center gap-[6px] rounded-full border border-n-300 px-[14px] text-[14px]"><MapPin size={14} className="text-n-600" />{d}</span>)}</div>
           </div>
-          <p className="flex gap-2 rounded-xl bg-ok-50 p-4 text-[13px] text-n-600"><ShieldCheck size={18} className="shrink-0 text-ok-600" /> Trade licence and TOAB membership checked by bhromonhat.</p>
-          <Link href="/report" className="flex items-center gap-2 text-[13px] font-medium text-bad-600"><Flag size={14} /> Report this agency</Link>
+          <p className="flex gap-2 rounded-xl bg-[#ecf7ef] px-4 py-3 text-[13px] leading-5 text-[#166534]"><ShieldCheck size={16} className="mt-[2px] shrink-0" /> Trade licence and TOAB membership checked by bhromonhat in March 2026.</p>
+          <Link href="/report" className="flex min-h-9 items-center justify-center gap-2 text-[14px] font-semibold text-primary-700"><Flag size={14} /> Report this agency</Link>
         </aside>
       </div>
     </>

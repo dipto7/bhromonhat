@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, Globe, Camera, PlayCircle, MessageCircle } from "lucide-react";
-import { Logo } from "./Header";
+import { Phone, Mail, MapPin } from "lucide-react";
 
 const cols = [
   { t: "Explore", l: [["All packages", "/packages"], ["Destinations", "/destinations"], ["Agencies", "/agencies"], ["Compare packages", "/compare"]] },
@@ -8,47 +7,59 @@ const cols = [
   { t: "Help", l: [["Booking FAQ", "/faq"], ["Privacy policy", "/about"], ["Terms of use", "/about"], ["Report an agency", "/report"]] },
 ];
 
+const social = [
+  ["Facebook", "/icons/facebook.svg"],
+  ["Instagram", "/icons/instagram.svg"],
+  ["YouTube", "/icons/youtube.svg"],
+  ["WhatsApp", "/icons/whatsapp.svg"],
+];
+
 export default function Footer() {
   return (
-    <footer className="bg-n-900 text-white/80">
-      <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
-        <div className="sm:col-span-2 lg:col-span-1">
-          <Logo light />
-          <p className="mt-4 max-w-[280px] text-[14px] leading-[22px] text-white/70">
-            A marketplace for tour packages across Bangladesh. Compare agencies, then book with the one you trust.
-          </p>
-          <div className="mt-5 flex gap-2">
-            {[Globe, Camera, PlayCircle, MessageCircle].map((I, i) => (
-              <a key={i} href="#" aria-label="social" className="grid size-9 place-items-center rounded-full border border-white/15 hover:bg-white/10">
-                <I size={15} />
-              </a>
-            ))}
-          </div>
-        </div>
-        {cols.map((c) => (
-          <div key={c.t}>
-            <h4 className="mb-4 text-[14px] font-semibold text-white">{c.t}</h4>
-            <ul className="space-y-3 text-[14px]">
-              {c.l.map(([a, h]) => (
-                <li key={a}>
-                  <Link href={h} className="hover:text-white">{a}</Link>
-                </li>
+    <footer className="bg-[#111a2e] pb-7 pt-16 text-[#c9d1de]">
+      <div className="container-x">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-4 lg:col-span-1">
+            <Link href="/" aria-label="bhromonhat home" className="text-[22px] font-bold leading-[35.2px] tracking-[-0.66px] text-white">
+              bhromonhat<span className="font-black text-[#6e9bff]">.</span>
+            </Link>
+            <p className="max-w-[320px] pt-[14px] text-[14px] leading-[22.4px]">
+              A marketplace for tour packages across Bangladesh. Compare agencies, then book with the one you trust.
+            </p>
+            <div className="flex gap-[10px] pt-5">
+              {social.map(([n, src]) => (
+                <a key={n} href="#" aria-label={n} className="grid size-10 place-items-center rounded-full border border-white/20 hover:bg-white/10">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={(process.env.NEXT_PUBLIC_BASE_PATH || "") + src} alt="" width={16} height={16} />
+                </a>
               ))}
+            </div>
+          </div>
+          {cols.map((c) => (
+            <div key={c.t}>
+              <h5 className="text-[14px] font-semibold leading-[22.4px] text-white">{c.t}</h5>
+              <ul className="flex flex-col gap-[10px] pt-[14px] text-[14px] leading-[22.4px]">
+                {c.l.map(([a, h]) => (
+                  <li key={a}>
+                    <Link href={h} className="hover:text-white">{a}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div>
+            <h5 className="text-[14px] font-semibold leading-[22.4px] text-white">Get in touch</h5>
+            <ul className="flex flex-col gap-[10px] pt-[14px] text-[14px] leading-[22.4px]">
+              <li className="flex items-center gap-2"><Phone size={16} strokeWidth={1.5} /> 09678-112233</li>
+              <li className="flex items-center gap-2"><Mail size={16} strokeWidth={1.5} /> hello@bhromonhat.com</li>
+              <li className="flex items-center gap-2"><MapPin size={16} strokeWidth={1.5} /> Banani, Dhaka 1213</li>
             </ul>
           </div>
-        ))}
-        <div>
-          <h4 className="mb-4 text-[14px] font-semibold text-white">Get in touch</h4>
-          <ul className="space-y-3 text-[14px]">
-            <li className="flex items-center gap-2"><Phone size={15} /> 09678-112233</li>
-            <li className="flex items-center gap-2"><Mail size={15} /> hello@bhromonhat.com</li>
-            <li className="flex items-center gap-2"><MapPin size={15} /> Banani, Dhaka 1213</li>
-          </ul>
         </div>
-      </div>
-      <div className="container-x flex flex-col gap-2 border-t border-white/10 py-6 text-[13px] text-white/60 md:flex-row md:justify-between">
-        <span>© 2026 bhromonhat. Made in Dhaka.</span>
-        <span>bhromonhat does not process payments. All bookings are confirmed with agencies.</span>
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/[.12] pt-[22px] text-[13px] leading-[20.8px] md:flex-row md:justify-between">
+          <span>© 2026 bhromonhat. Made in Dhaka.</span>
+          <span>bhromonhat does not process payments. All bookings are confirmed with agencies.</span>
+        </div>
       </div>
     </footer>
   );

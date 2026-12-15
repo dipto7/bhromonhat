@@ -8,12 +8,10 @@ export default function Saved() {
   const list = packages.filter((p) => saved.includes(p.slug));
   return (
     <>
-      <PageHead crumbs={[["Saved"]]} title="Saved packages" sub="Packages you’ve hearted. Add up to 3 to compare, or open one to send a request.">
-        <Btn href="/compare" variant="soft">Compare packages</Btn>
-      </PageHead>
-      <section className="container-x py-10">
+      <PageHead crumbs={[["Saved"]]} title="Saved packages" sub="Packages you’ve hearted. Add up to 3 to compare, or open one to send a request." />
+      <section className="container-x pb-12 pt-8 md:pb-[88px] md:pt-10">
         {list.length ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{list.map((p) => <PackageCard key={p.slug} p={p} />)}</div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{list.map((p) => <PackageCard key={p.slug} p={p} />)}</div>
         ) : (
           <div className="rounded-2xl border border-dashed border-n-300 p-12 text-center text-n-600">
             No saved packages yet. Tap the heart on any package to keep it here.

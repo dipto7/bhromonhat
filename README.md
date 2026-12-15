@@ -12,6 +12,19 @@ npm run dev      # development  -> http://localhost:3000
 npm run build && npm run start   # production -> http://localhost:3000
 ```
 
+## Live site (GitHub Pages)
+
+**https://dipto7.github.io/bhromonhat/**
+
+`main` branch e push korlei `.github/workflows/deploy.yml` nije build kore GitHub Pages e deploy kore.
+Prothombar repo-r **Settings → Pages → Source = GitHub Actions** select korte hobe.
+
+Static build nije check korte:
+
+```bash
+GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/bhromonhat npm run build:pages   # -> out/
+```
+
 ## Pages (Figma screen -> route)
 
 | # | Screen | Route |

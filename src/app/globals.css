@@ -73,3 +73,80 @@ body {
   margin-bottom: 6px;
   color: var(--color-n-900);
 }
+
+/* Mobile horizontal card rail (Figma mobile: cards 82% wide, 20px gap) -> grid from 768px */
+.rail {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: -16px;
+  padding-inline: 16px;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail > * {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  .rail {
+    display: grid;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .rail > * {
+    flex: none;
+  }
+}
+
+/* Figma checkbox: 20px, 6px radius, primary when checked */
+.cbx {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 1px solid var(--color-n-300);
+  border-radius: 6px;
+  background: #fff center / 20px no-repeat;
+}
+.cbx:checked {
+  border-color: var(--color-primary-700);
+  background-color: var(--color-primary-700);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.cbx:focus-visible {
+  outline: 2px solid var(--color-primary-700);
+  outline-offset: 2px;
+}
+
+/* Figma filled field (booking form): primary-50 fill, 10px radius */
+.field {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--color-primary-50);
+  padding: 12px 14px 12px 44px;
+  font-size: 16px;
+  outline: none;
+}
+.field::placeholder {
+  color: #7c8696;
+}
+.field.plain {
+  padding-left: 14px;
+}
+select.field {
+  appearance: none;
+  padding-right: 40px;
+}
+.field:focus {
+  border-color: var(--color-primary-700);
+  background: #fff;
+}
